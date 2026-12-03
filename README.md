@@ -69,3 +69,7 @@ Per questo `VetroGlass.exe` crea una finestra separata, senza bordi e non attiva
 - La quantità di sfocatura la decide Windows; `Opacita` la attenua mescolandola con lo sfondo nitido.
 - Spostando il pannello il vetro lo insegue con un minimo ritardo.
 - Testato solo con la skin in posizione "Normale".
+
+## Licenza
+
+[MIT](LICENSE)
