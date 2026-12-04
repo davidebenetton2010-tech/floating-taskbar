@@ -3,7 +3,7 @@
 Un pannello di vetro sfocato per il desktop di Windows 11, fatto con [Rainmeter](https://www.rainmeter.net/): una griglia di icone per aprire al volo programmi, giochi, cartelle o siti.
 
 - Vetro sfocato vero (anche sopra sfondi animati come Lively), simile al menu Start
-- Solo icone, il nome compare al passaggio del mouse
+- Solo icone, allineate a distanza uguale, che si ingrandiscono con un'animazione al passaggio del mouse
 - Colonne, dimensione delle icone, tinta e opacità regolabili
 - Icone estratte automaticamente dai collegamenti, in alta risoluzione
 
@@ -41,13 +41,15 @@ Tasto destro sul pannello:
 | Più colonne / Meno colonne | Cambia quante icone per riga |
 | Icone più grandi / più piccole | Ridimensiona tutto in proporzione |
 
-In `Collegamenti.inc` ogni casella ha due righe: `NomeN` (testo del suggerimento) e `LinkN` (programma, collegamento `.lnk`/`.url`, cartella, file o sito). Fino a 8 caselle; lascia `NomeN` vuoto per nasconderne una.
+In `Collegamenti.inc` ogni casella ha due righe: `NomeN` (un nome per ricordarti cos'è) e `LinkN` (programma, collegamento `.lnk`/`.url`, cartella, file o sito). Fino a 8 caselle; lascia `NomeN` vuoto per nasconderne una. Nei percorsi puoi usare `#CURRENTPATH#` per indicare la cartella della skin, utile per tenere i collegamenti in una sottocartella (es. `#CURRENTPATH#Giochi\Gioco.url`).
 
 In `Vetro.ini`, sezione `[Variables]`:
 
 - `Tinta` – colore del velo sopra il vetro, `AARRGGBB` (es. `15000000` velo scuro leggero, `10EEEEEE` velo chiaro, `00000000` nessuno)
 - `Opacita` – quanto copre il vetro sfocato, da `0` (sfondo nitido) a `100` (tutto sfocato)
 - `Colonne`, `Cella` – disposizione e dimensione (l'icona è 4/7 della casella)
+- `Zoom` – ingrandimento al passaggio del mouse (es. `1.2` = +20%)
+- `Passi`, `Intervallo` – animazione dello zoom: numero di passaggi e millisecondi tra uno e l'altro
 
 Dopo una modifica: tasto destro → **Aggiorna skin**.
 

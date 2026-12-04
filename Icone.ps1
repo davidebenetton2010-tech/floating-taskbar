@@ -54,7 +54,7 @@ foreach ($riga in Get-Content (Join-Path $dir 'Collegamenti.inc')) {
 foreach ($n in $links.Keys) {
     $png = Join-Path $out "$n.png"
     Remove-Item $png -ErrorAction SilentlyContinue
-    $link = [Environment]::ExpandEnvironmentVariables($links[$n])
+    $link = [Environment]::ExpandEnvironmentVariables($links[$n].Replace('#CURRENTPATH#', "$dir\"))  # stessa variabile che usa Rainmeter
     if (-not $link) { continue }
 
     if (Test-Path -LiteralPath $link) { $file = $link }
