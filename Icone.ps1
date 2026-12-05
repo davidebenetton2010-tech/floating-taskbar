@@ -51,6 +51,14 @@ foreach ($riga in Get-Content (Join-Path $dir 'Collegamenti.inc')) {
     if ($riga -match '^Link(\d+)=(.*)$') { $links[[int]$Matches[1]] = $Matches[2].Trim() }
 }
 
+# Usate = ultima casella con un nome: la skin dimensiona il vetro sulle righe davvero usate
+$incPath = Join-Path $dir 'Collegamenti.inc'
+$righe = @(Get-Content $incPath)
+$usate = 0
+foreach ($riga in $righe) { if ($riga -match '^Nome(\d+)=\s*\S') { $usate = [Math]::Max($usate, [int]$Matches[1]) } }
+$righe = @($righe | Where-Object { $_ -notmatch '^Usate=' }) + "Usate=$usate"
+Set-Content $incPath $righe   # ANSI, come lo legge Rainmeter
+
 foreach ($n in $links.Keys) {
     $png = Join-Path $out "$n.png"
     Remove-Item $png -ErrorAction SilentlyContinue

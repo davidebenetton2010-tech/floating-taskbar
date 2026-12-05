@@ -3,7 +3,7 @@
 // (HostBackdropBrush) + una tinta leggera sopra. Le skin Rainmeter non possono averlo da sole
 // perche' sono finestre "layered", quindi lo disegniamo in una finestra separata dietro.
 //
-// Uso: VetroGlass.exe "<percorso .ini della skin>" [tinta AARRGGBB, es. 15000000] [opacita' del vetro 0-100]
+// Uso: VetroGlass.exe "<percorso .ini della skin>" [tinta AARRGGBB, es. 15000000] [opacita' del vetro 0-100] [config Rainmeter, per il trascinamento]
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -26,7 +26,9 @@ static class Program
         foreach (var p in Process.GetProcessesByName(me.ProcessName))
             if (p.Id != me.Id) try { p.Kill(); p.WaitForExit(2000); } catch { }
 
-        Application.Run(new Vetro(skin, argb, opacita));
+        string config = args.Length > 3 ? args[3] : null;
+
+        Application.Run(new Vetro(skin, argb, opacita, config));
     }
 }
 
@@ -42,10 +44,12 @@ class Vetro : Form
     IntPtr _skinHwnd;
     RECT _last;
     int _missing;
+    readonly Rilascio _rilascio;   // null se manca il nome della config
 
-    public Vetro(string skin, uint argb, float opacita)
+    public Vetro(string skin, uint argb, float opacita, string config)
     {
         _skin = skin; _argb = argb; _opacita = opacita;
+        if (config != null) _rilascio = new Rilascio(skin, config);
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.Manual;
@@ -126,6 +130,7 @@ class Vetro : Form
         _missing = 0;
 
         GetWindowRect(_skinHwnd, out RECT r);
+        _rilascio?.Aggiorna(r.Left, r.Top, r.Right, r.Bottom);
         bool cambiato = !r.Equals(_last) || !Visible;
         _last = r;
         if (!Visible) Show();
