@@ -70,7 +70,7 @@ Per questo `VetroGlass.exe` crea una finestra separata, senza bordi e non attiva
 3. resta incollata sotto la skin, seguendone posizione, dimensione e visibilità, con gli angoli arrotondati di Windows 11;
 4. si chiude da sola quando la skin viene scaricata o Rainmeter si chiude.
 
-Rainmeter non accetta file trascinati sulle skin: mentre trascini qualcosa da fuori sopra il pannello, `VetroGlass.exe` mostra sopra di esso una finestra quasi trasparente che riceve il rilascio (`VetroGlass/Rilascio.cs`). Per il tasto destro, la skin scrive il numero della casella in `Comando.ini` e il programma mostra il menu **Elimina**.
+Rainmeter non accetta file trascinati sulle skin: mentre trascini qualcosa da fuori sopra il pannello, `VetroGlass.exe` mostra sopra di esso una finestra quasi trasparente che riceve il rilascio (`VetroGlass/Rilascio.cs`). Per il tasto destro, la skin scrive il numero della casella in `Comando.txt` e il programma mostra il menu **Elimina**.
 
 `Icone.ps1` estrae le icone con `IShellItemImageFactory`, le stesse che mostra Esplora file, a 96×96 e senza la freccia dei collegamenti.
 

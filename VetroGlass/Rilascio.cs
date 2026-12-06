@@ -42,12 +42,12 @@ class Rilascio : Form
             Task.Run(() => Aggiungi(files));   // il programma da cui trascini aspetta la fine di questo evento
         };
 
-        // tasto destro su un'icona: la skin scrive "Elimina=N" in Comando.ini e noi mostriamo il menu.
+        // tasto destro su un'icona: la skin scrive "Elimina=N" in Comando.txt e noi mostriamo il menu.
         // Il file resta sempre presente perche' !WriteKeyValue di Rainmeter non crea file nuovi.
-        _comando = Path.Combine(_cartellaSkin, "Comando.ini");
+        _comando = Path.Combine(_cartellaSkin, "Comando.txt");
         File.WriteAllText(_comando, "[Comando]\r\nElimina=0\r\n");
         _menu.Items.Add("Elimina", null, (s, e) => { int n = _daEliminare; Task.Run(() => Elimina(n)); });
-        _watcher = new FileSystemWatcher(_cartellaSkin, "Comando.ini") { NotifyFilter = NotifyFilters.LastWrite, EnableRaisingEvents = true };
+        _watcher = new FileSystemWatcher(_cartellaSkin, "Comando.txt") { NotifyFilter = NotifyFilters.LastWrite, EnableRaisingEvents = true };
         _watcher.Changed += (s, e) => BeginInvoke(new Action(LeggiComando));
         CreateHandle();   // serve a BeginInvoke anche se questa finestra non e' mai stata mostrata
     }
